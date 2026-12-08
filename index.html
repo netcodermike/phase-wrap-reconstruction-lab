@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adjust phase slope and sample spacing to see when nearest-step unwrapping recovers the original signal.">
+  <title>Phase Wrap Reconstruction Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab phase">
+  <div class="intro"><div><h1>Phase Wrap Reconstruction Lab</h1><p>Adjust phase slope and sample spacing to see when nearest-step unwrapping recovers the original signal.</p></div><a href="https://github.com/netcodermike/phase-wrap-reconstruction-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Original, estimated, and wrapped phase</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Two plots show absolute phase and its wrapped samples against sample position"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <label>Phase slope <output id="slope-value"></output><input id="slope" type="range" min="-240" max="240" step="5" value="105"></label>
+        <label>Sample spacing <output id="spacing-value"></output><input id="spacing" type="range" min="0.5" max="2.5" step="0.25" value="1.25"></label>
+        <label class="check"><input id="original" type="checkbox" checked> Show original phase</label>
+        <div class="actions"><button id="reliable" type="button">Recoverable example</button><button id="alias" type="button">Aliased example</button></div>
+      <details><summary>How it works</summary><p>Each sample shows an angle modulo 360°. Nearest-step reconstruction chooses the next phase within −180° to 180° of its previous estimate. Actual changes at or beyond a half turn are ambiguous from these samples alone.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
