@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { sampleRamp, unwrapDegrees, wrapDegrees } from './app.mjs';
+import { equivalentSlope, sampleRamp, unwrapDegrees, wrapDegrees } from './app.mjs';
 
 test('wrapping and unwrapping work across both cut directions', () => {
   assert.equal(wrapDegrees(-181), 179);
@@ -21,4 +21,18 @@ test('half-turn spacing follows a deterministic tie rule without removing ambigu
   assert.deepEqual(unwrapDegrees([0, -180, 0]), [0, -180, -360]);
   assert.throws(() => sampleRamp(90, 0), RangeError);
   assert.throws(() => unwrapDegrees([0, NaN]), RangeError);
+});
+
+test('degree reduction preserves tiny angles and reduces large angles before shifting', () => {
+  assert.equal(wrapDegrees(1e20), -80);
+  assert.equal(wrapDegrees(-1e20), 80);
+  assert.equal(wrapDegrees(1e-15), 1e-15);
+});
+
+test('one additional turn per sample leaves all wrapped samples unchanged', () => {
+  for (const turns of [-1, 1]) {
+    const original = sampleRamp(105, 1.25);
+    const alias = sampleRamp(equivalentSlope(105, 1.25, turns), 1.25);
+    assert.deepEqual(alias.map(point => point.wrapped), original.map(point => point.wrapped));
+  }
 });
